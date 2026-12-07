@@ -5,11 +5,31 @@
   "main": "src/main.js",
   "scripts": {
     "start": "electron .",
-    "check": "node --check src/main.js && node --check src/preload.js && node --check src/agent-bridge.js && node --check src/renderer.js"
+    "check": "node --check src/main.js && node --check src/preload.js && node --check src/agent-bridge.js && node --check src/renderer.js",
+    "dist": "electron-builder --win portable"
+  },
+  "build": {
+    "appId": "com.arjunayush007.windows-dynamic-island",
+    "productName": "Windows Dynamic Island",
+    "files": [
+      "src/**/*",
+      "package.json"
+    ],
+    "asarUnpack": [
+      "src/win-bridge.ps1"
+    ],
+    "win": {
+      "target": [
+        "portable"
+      ]
+    },
+    "portable": {
+      "artifactName": "Windows-Dynamic-Island-Portable.exe"
+    }
   },
   "license": "MIT",
-  "dependencies": {},
   "devDependencies": {
-    "electron": "^35.0.0"
+    "electron": "^35.0.0",
+    "electron-builder": "^26.18.0"
   }
 }

@@ -267,7 +267,9 @@ function scheduleNextPoll(delayMs = 1500) {
 
 function startWinBridge() {
   if (isQuitting) return;
-  const scriptPath = path.join(__dirname, "win-bridge.ps1");
+  const scriptPath = path
+    .join(__dirname, "win-bridge.ps1")
+    .replace("app.asar", "app.asar.unpacked");
   psBridge = spawn(
     "powershell.exe",
     ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", scriptPath],

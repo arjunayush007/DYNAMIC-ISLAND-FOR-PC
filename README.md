@@ -26,11 +26,20 @@ A sleek, dark Dynamic Island widget for Windows 11 built with Electron and a per
     }
     ```
 
-## Setup & Run
+## Download (Windows 11)
+Download the latest `Windows-Dynamic-Island-Portable.exe` from the [Releases](https://github.com/arjunayush007/DYNAMIC-ISLAND-FOR-PC/releases) page and double-click to run—no Node.js installation required.
+
+## Setup & Run from Source
 ```powershell
 npm install
 npm start
 ```
+
+### Build Portable `.exe`
+```powershell
+npm run dist
+```
+Outputs `dist/Windows-Dynamic-Island-Portable.exe`.
 
 Or double-click `Launch Dynamic Island.vbs` after installing dependencies to launch silently without a terminal window.
 
