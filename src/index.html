@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Windows Dynamic Island</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="island" class="island collapsed">
+    <!-- COLLAPSED / PEEK PILL -->
+    <div id="pillView" class="pill-view">
+      <div class="pill-left">
+        <div class="pill-art-wrap">
+          <img id="pillArt" class="pill-art hidden" alt="" />
+          <div id="pillMusicIcon" class="pill-music-icon">♪</div>
+        </div>
+        <div id="waveform" class="waveform paused">
+          <span></span><span></span><span></span><span></span>
+        </div>
+        <div class="pill-track-wrap">
+          <span id="pillTrack" class="pill-track">No Media</span>
+          <span id="pillPeekSub" class="pill-peek-sub"></span>
+        </div>
+      </div>
+
+      <div class="pill-center">
+        <span id="pillTimerBadge" class="pill-timer hidden">25:00</span>
+        <span id="pillStatBadge" class="pill-badge">CPU --%</span>
+        <span id="pillAgentDot" class="agent-dot idle" title="AI Agents"></span>
+      </div>
+
+      <div class="pill-right">
+        <span id="pillBattery" class="pill-battery">--%</span>
+      </div>
+    </div>
+
+    <!-- EXPANDED CARD -->
+    <div id="expandedView" class="expanded-view">
+      <div class="top-bar">
+        <div class="brand">
+          <span class="brand-dot"></span>
+          <span>DYNAMIC ISLAND</span>
+          <span class="hotkey-hint">Ctrl+Shift+Space</span>
+        </div>
+        <div class="top-actions">
+          <button id="settingsBtn" class="icon-btn" title="Settings">⚙</button>
+          <button id="pinBtn" class="icon-btn" title="Pin Open">📌</button>
+          <button id="quitBtn" class="icon-btn danger" title="Quit Widget">✕</button>
+        </div>
+      </div>
+
+      <div class="grid-top">
+        <!-- MEDIA CARD -->
+        <div class="card media-card">
+          <div class="media-header">
+            <img id="expArt" class="exp-art hidden" alt="" />
+            <div id="expArtPlaceholder" class="exp-art-placeholder">♫</div>
+            <div class="media-meta">
+              <div class="media-title-row">
+                <div id="expTitle" class="media-title">Nothing Playing</div>
+                <span id="expMediaApp" class="media-app-badge hidden"></span>
+              </div>
+              <div id="expArtist" class="media-artist">Play music in YT Music, Spotify, or Chrome</div>
+            </div>
+          </div>
+          <div id="mediaTimeline" class="media-timeline hidden">
+            <span id="mediaPos" class="time-label">0:00</span>
+            <div class="timeline-track">
+              <div id="mediaProgressFill" class="timeline-fill"></div>
+            </div>
+            <span id="mediaDur" class="time-label">0:00</span>
+          </div>
+          <div class="media-controls">
+            <button id="prevBtn" class="ctrl-btn" title="Previous">⏮</button>
+            <button id="playBtn" class="ctrl-btn primary" title="Play / Pause">▶</button>
+            <button id="nextBtn" class="ctrl-btn" title="Next">⏭</button>
+          </div>
+        </div>
+
+        <!-- SYSTEM CARD -->
+        <div class="card system-card">
+          <div class="stats-row">
+            <div class="stat-box">
+              <span class="stat-label">CPU</span>
+              <span class="stat-val cyan" id="expCpu">--%</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-label">RAM</span>
+              <span class="stat-val" id="expRam">-- G</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-label">MEM</span>
+              <span class="stat-val" id="expMemPct">--%</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-label">BAT</span>
+              <span class="stat-val green" id="expBat">--%</span>
+            </div>
+          </div>
+
+          <div class="net-actions-row">
+            <div class="net-speed" title="Live Network Speed">
+              <span class="net-down" id="netDown">↓ 0K</span>
+              <span class="net-up" id="netUp">↑ 0K</span>
+            </div>
+            <div class="quick-actions">
+              <button id="snipBtn" class="qa-btn" title="Screenshot (Snipping Tool)">✂</button>
+              <button id="btBtn" class="qa-btn" title="Bluetooth Settings">ᛒ</button>
+              <button id="lockBtn" class="qa-btn" title="Lock PC">🔒</button>
+            </div>
+          </div>
+
+          <div class="volume-row">
+            <button id="muteBtn" class="mute-btn" title="Mute / Unmute">🔊</button>
+            <input id="volumeSlider" type="range" min="0" max="100" value="50" />
+            <span id="volumeVal" class="vol-val">50%</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- FOCUS TIMER + CLIPBOARD -->
+      <div class="grid-mid">
+        <div class="card timer-card">
+          <div class="section-title">
+            <span>FOCUS TIMER</span>
+            <span id="timerDisplay" class="timer-display">25:00</span>
+          </div>
+          <div class="timer-controls">
+            <button class="chip-btn preset-btn" data-mins="5">5m</button>
+            <button class="chip-btn preset-btn" data-mins="15">15m</button>
+            <button class="chip-btn preset-btn active" data-mins="25">25m</button>
+            <button id="timerToggleBtn" class="chip-btn primary">Start</button>
+            <button id="timerResetBtn" class="chip-btn" title="Reset">↺</button>
+          </div>
+        </div>
+
+        <div class="card clip-card">
+          <div class="section-title">
+            <span>CLIPBOARD</span>
+            <span id="clipCount" class="muted-count">0</span>
+          </div>
+          <div id="clipStrip" class="clip-strip">
+            <span class="empty-hint">Copy text to save snippets</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- OPEN APPS -->
+      <div class="card apps-card">
+        <div class="section-title">OPEN APPS <span id="appsCount" class="muted-count">0</span></div>
+        <div id="appsStrip" class="apps-strip">
+          <span class="empty-hint">Scanning open windows...</span>
+        </div>
+      </div>
+
+      <!-- AI AGENTS -->
+      <div class="card agents-card">
+        <div class="section-title">
+          <span>AI AGENTS</span>
+          <span class="bridge-hint">127.0.0.1:47890</span>
+        </div>
+        <div id="agentsList" class="agents-list"></div>
+
+        <div id="replyWrap" class="reply-wrap hidden">
+          <div id="replyBox" class="reply-box"></div>
+          <button id="clearReplyBtn" class="clear-reply-btn" title="Dismiss reply">✕</button>
+        </div>
+
+        <form id="agentForm" class="agent-form">
+          <select id="agentSelect" class="agent-select">
+            <option value="antigravity">Antigravity</option>
+            <option value="claude">Claude</option>
+            <option value="codex">Codex</option>
+          </select>
+          <input
+            id="agentInput"
+            type="text"
+            class="agent-input"
+            placeholder="Message an agent..."
+            autocomplete="off"
+          />
+          <button type="submit" class="send-btn">Send</button>
+        </form>
+      </div>
+
+      <!-- SETTINGS OVERLAY -->
+      <div id="settingsOverlay" class="settings-overlay hidden">
+        <div class="settings-header">
+          <span>ISLAND SETTINGS</span>
+          <button id="closeSettingsBtn" class="icon-btn">✕</button>
+        </div>
+        <div class="settings-body">
+          <label class="setting-row">
+            <span>Monitor</span>
+            <select id="displaySelect" class="setting-select"></select>
+          </label>
+          <label class="setting-row">
+            <span>Collapsed Pill Badge</span>
+            <select id="badgeSelect" class="setting-select">
+              <option value="cpu">CPU %</option>
+              <option value="clock">Clock</option>
+              <option value="net">Net Speed</option>
+            </select>
+          </label>
+          <label class="setting-row">
+            <span>Auto-hide in fullscreen apps & games</span>
+            <input id="autoHideToggle" type="checkbox" checked />
+          </label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>
